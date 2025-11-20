@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Materiales | kuki crochet</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <img src="logito.jpg" width="80" height="70" alt="Kuki Crochet" class="logo-img">
+        kuki<span>crochet</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="materiales.html" class="active">Materiales</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="cart-icon" id="cartBtn">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-products">
+    <div class="container">
+      <h1>Materiales que <span>usamos</span></h1>
+      <p>Todos los hilos, agujas y rellenos tan caros eh</p>
+    </div>
+  </section>
+
+  <div class="filters container">
+    <p>7 materiales disponibles · 100% recomendados · Alta Calidad</p>
+  </div>
+
+  <section class="materials container">
+    <div class="materials-list" id="materialsList">
+    </div>
+  </section>
+
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Carrito <span id="cartItemsCount">(0)</span></h3>
+      <button class="close-cart" id="closeCart">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total">
+      <p>Total: <strong id="cartTotal">$0.00</strong></p>
+      <button class="btn-checkout">Finalizar compra</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <script src="script.js"></script>
+</body>
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <a href="index.html" class="footer-logo">
+        <img src="logito.jpg" alt="Kuki Crochet">
+        kuki<span>crochet</span>
+      </a>
+
+      <div class="footer-social">
+        <a href="https://www.instagram.com/kukicrochet29?igsh=N2ltNXRnbTZmZnY3"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@kukii.crochet?_r=1&_t=ZS-91XefDrYk5v"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 kuki crochet • Hecho con amor y mucho hilo • Todos los derechos reservados
+    </div>
+  </div>
+</footer>
+
+<!-- MODALES DE COMPRA -->
+<div class="modal" id="modalInvoice">
+  <div class="modal-content">
+    <h3>Resumen de tu <span>compra</span></h3>
+    <div class="invoice-details" id="invoiceDetails"></div>
+    <div class="modal-buttons">
+      <button class="btn-modal btn-cancel" onclick="closeModal('modalInvoice')">Cancelar</button>
+      <button class="btn-modal btn-confirm" onclick="confirmPurchase()">Confirmar compra</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modalSuccess">
+  <div class="modal-content">
+    <h3>¡Gracias por tu compra!</h3>
+    <p>Tu pedido está siendo preparado con mucho cariño</p>
+    <div style="font-size:4.5rem;margin:1.5rem 0;">Tejido</div>
+    <button class="btn-modal btn-confirm" onclick="closeModal('modalSuccess'); closeCartSidebar();">
+      ¡Genial!
+    </button>
+  </div>
+</div>
+</html>
